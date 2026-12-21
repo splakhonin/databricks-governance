@@ -1,0 +1,13 @@
+.terraform/
+*.tfstate*
+*.tfplan*
+*.plan
+tfplan
+*.tfvars
+*.tfvars.json
+.env*
+.databrickscfg
+*.pem
+*.key
+*.secret
+crash*.log

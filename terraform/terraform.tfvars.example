@@ -1,0 +1,2 @@
+adls_url            = "abfss://finance@examplelake.dfs.core.windows.net/external"
+access_connector_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example/providers/Microsoft.Databricks/accessConnectors/example"
