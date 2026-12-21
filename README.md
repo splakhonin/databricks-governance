@@ -24,3 +24,7 @@ echo $?  # Expected: 0
 export DATABRICKS_CONFIG_PROFILE=finance
 ./scripts/check_compliance.sh --live finance_prod
 ```
+
+# Permission drift
+
+I would schedule Terraform plans to detect unexpected `MODIFY` grants and use the compliance script as a CI/CD gate for direct catalog grants. For schema-level drift, I would check the schema grants separately and review Databricks audit logs to see who granted `MODIFY` to analysts. If the change was unauthorized, I would get approval before applying the Terraform fix, then verify read-only access through the API and rerun the plan.
