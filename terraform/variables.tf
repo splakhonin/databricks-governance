@@ -16,8 +16,17 @@ variable "groups" {
   }
 
   validation {
-    condition     = length(distinct([for name in values(var.groups) : lower(trimspace(name))])) == 3 && alltrue([for name in values(var.groups) : trimspace(name) != ""])
-    error_message = "Use three distinct, non-empty account group names."
+    condition = alltrue([
+      for name in values(var.groups) : trimspace(name) != ""
+    ])
+    error_message = "Group names must not be empty."
+  }
+
+  validation {
+    condition = length(distinct([
+      for name in values(var.groups) : lower(trimspace(name))
+    ])) == 3
+    error_message = "Group names must be distinct."
   }
 }
 

@@ -1,3 +1,9 @@
+# Databricks Governance
+
+Local checks require Terraform 1.5 or later (1.x), Bash and jq 1.6+.
+
+Deployment assumes an existing Azure Databricks workspace, a Unity Catalog metastore with managed storage, three account groups, ADLS Gen2 storage and an Azure Access Connector with a system-assigned managed identity.
+
 # Terraform
 
 ```bash
